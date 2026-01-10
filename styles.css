@@ -22,11 +22,14 @@ body{
 .lead{color:var(--muted);font-size:3.6vmin}
 .slide p{max-width:48rem;color:var(--muted);font-size:3.8vmin;line-height:1.45;margin-top:1rem}
 .art{font-size:10vmin;margin:1.1rem 0}
+.slide-image{width:70%;max-width:360px;height:auto;margin:1.1rem 0;border-radius:10px;box-shadow:0 6px 18px rgba(2,8,6,0.35);background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
 .intro{background:linear-gradient(180deg, rgba(255,255,255,0.03), transparent)}
 .outro{background:linear-gradient(180deg, rgba(0,0,0,0.08), rgba(255,255,255,0.02))}
 
 .controls{position:fixed;left:0;right:0;bottom:12px;display:flex;gap:12px;align-items:center;justify-content:center;padding:0 12px}
 .controls button{background:var(--glass);border:0;color:var(--card);padding:10px 14px;border-radius:10px;font-size:18px;backdrop-filter: blur(6px)}
+.controls #togglePhotos{padding:8px 10px;font-size:14px;border-radius:8px}
+.controls #togglePhotos[aria-pressed="true"]{background:linear-gradient(90deg,var(--accent),#0ef2a4);color:#04261b}
 .controls button:active{transform:translateY(1px)}
 .progress{height:10px;background:rgba(255,255,255,0.06);width:60vw;border-radius:999px;overflow:hidden}
 #progressBar{height:100%;background:linear-gradient(90deg,var(--accent),#0ef2a4);width:0%}
@@ -38,6 +41,7 @@ body{
   .slide h2{font-size:32px}
   .slide p{font-size:18px}
   .art{font-size:48px}
+  .slide-image{width:48%;max-width:540px}
   .progress{width:40%}
 }
 

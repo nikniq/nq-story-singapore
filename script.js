@@ -5,12 +5,49 @@
   const next = document.getElementById('next');
   const progressBar = document.getElementById('progressBar');
   const restart = document.getElementById('restart');
+  const togglePhotos = document.getElementById('togglePhotos');
   let index = 0;
 
   function update() {
     const pct = (index / (slides.length - 1)) * 100;
     slider.style.transform = `translateX(${-index * 100}%)`;
     progressBar.style.width = pct + '%';
+  }
+
+  // Photo mode: switch images to user-provided photos in `images/photos/` if available.
+  const PHOTO_KEY = 'storybook.photoMode';
+  function setImageToPhoto(img){
+    const photo = img.dataset.photo;
+    if(!photo) return;
+    if(img.src === photo) return;
+    img.dataset.svg = img.dataset.svg || img.src;
+    img.src = photo;
+    img.onerror = ()=>{ img.src = img.dataset.svg || img.src; img.onerror = null; };
+  }
+  function setImageToSvg(img){
+    const svg = img.dataset.svg;
+    if(!svg) return;
+    img.src = svg;
+  }
+  function applyPhotoMode(enabled){
+    slides.forEach(s => {
+      const img = s.querySelector('.slide-image');
+      if(!img) return;
+      if(enabled) setImageToPhoto(img); else setImageToSvg(img);
+    });
+    if(togglePhotos) togglePhotos.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+  }
+
+  // Initialize photo mode from localStorage
+  const saved = localStorage.getItem(PHOTO_KEY) === '1';
+  if(togglePhotos) {
+    togglePhotos.addEventListener('click', ()=>{
+      const enabled = localStorage.getItem(PHOTO_KEY) !== '1';
+      localStorage.setItem(PHOTO_KEY, enabled ? '1' : '0');
+      applyPhotoMode(enabled);
+    });
+    // set initial state
+    applyPhotoMode(saved);
   }
 
   function clamp(i){ return Math.max(0, Math.min(slides.length-1, i)); }
